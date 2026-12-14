@@ -1,18 +1,27 @@
-# Taxora Portal — UI preview
+# Taxora Portal — frontend prototype
 
-This folder contains the first visual prototype for the Taxora web client workspace.
+This folder contains the client workspace and admin client-management UI previews.
 
-## Preview
-Open `/portal/` on the deployed Netlify site. The sign-in screen is a **non-authenticated preview only**. Any non-empty email/password pair opens a sample workspace. Folder creation and file selection only modify in-memory browser state; no file is uploaded or persisted.
+## Preview URLs
+- Client workspace: `/portal/`
+- Admin workspace: `/portal/admin.html`
+
+## Current status
+Both pages are frontend-only prototypes. The client sign-in accepts any non-empty email/password pair and does not authenticate anyone. The admin form adds sample client records only to browser memory. Folder templates are displayed as a preview; no Microsoft 365 users, invitations, SharePoint folders, permissions or documents are created or persisted.
+
+## Planned Microsoft 365 architecture
+- SharePoint document library for Taxora client documents.
+- A separate folder/workspace for each client, created from a standard folder template.
+- Microsoft Graph integration through a secure server-side API.
+- Invitation-only client accounts and server-enforced client-to-folder authorization.
+- SharePoint/OneDrive external sharing configured for specific authenticated people only.
 
 ## Production work still required
-- Backend API and PostgreSQL migrations
-- Secure invitation-only account provisioning and expiring single-use invitation tokens
-- Password hashing, MFA, session rotation, rate limiting and recovery flows
-- Role/tenant authorization enforced server-side (super-admin, admin, employee, client)
-- Private AWS S3 bucket, encryption, block-public-access, scoped IAM, short-lived presigned upload/download URLs
-- Malware scanning/quarantine, file type/size validation, audit events, versioning, retention and backups
-- Email delivery provider for invitations and notifications
-- Deployment of API and database, secrets management, monitoring and recovery testing
+- Confirm tenant licensing and supported Microsoft Graph delegated/application permissions for the actual Microsoft 365 account.
+- Register an application in Microsoft Entra ID and implement secure OAuth sign-in and token handling.
+- Backend API, database and server-side role/tenant authorization.
+- Admin-created client records, invitation workflow, folder provisioning and least-privilege permission assignment.
+- Upload/download flow, file type and size validation, malware scanning/quarantine, audit logs, retention, versioning and backups.
+- Test cross-client isolation and account offboarding before using real client data.
 
-Never place AWS credentials or privileged tokens in browser code. This prototype must not be used for real tax, identity, payroll or banking documents until the production controls above are implemented and tested.
+Never place Microsoft client secrets, refresh tokens or privileged credentials in browser code. This prototype must not be used for real tax, identity, payroll or banking documents.
